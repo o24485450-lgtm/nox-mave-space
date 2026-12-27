@@ -983,6 +983,64 @@
     padding-bottom: 40px;
 }
 
+/* Выезжающий при наведении ПРАВЫЙ сайдбар (только для ПК) */
+@media (min-width: 769px) {
+  .sidebar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: auto;
+    height: 100vh;
+    width: 240px; /* Твоя текущая ширина сайдбара */
+    z-index: 1000;
+    
+    /* Прячем вправо, оставляя торчать полоску в 18px у правого края экрана */
+    transform: translateX(calc(100% - 18px));
+    transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.3s ease;
+  }
+
+  /* Полоска-подсказка на торчащем ЛЕВОМ краю панели */
+  .sidebar::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 6px;
+    transform: translateY(-50%);
+    width: 4px;
+    height: 44px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.25);
+    transition: opacity 0.2s ease;
+  }
+
+  /* Когда наводим курсор — плавно выезжает влево */
+  .sidebar:hover {
+    transform: translateX(0);
+    box-shadow: -12px 0 32px rgba(0, 0, 0, 0.65);
+  }
+
+  /* Прячем полоску-подсказку, когда меню открыто */
+  .sidebar:hover::after {
+    opacity: 0;
+  }
+
+  /* Убираем лишний правый отступ у основного контента */
+  .main-content {
+    margin-right: 24px !important;
+    width: calc(100% - 24px);
+  }
+}
+* {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+
+*::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
 </style>
 
 
