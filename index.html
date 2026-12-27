@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Личный дашборд и трекер жизни</title>
@@ -87,7 +88,7 @@
         
         
        /* === ГЛАВНЫЙ КОНТЕЙНЕР === */
-.app-container {
+.container {
     display: flex;
     width: 100%;
     height: 100vh;
@@ -724,7 +725,268 @@
             width: 18px;
             height: 18px;
         }
-    </style>
+        /* === КОНСТРУКТОР КАСТОМНЫХ КАРТОЧЕК === */
+.dashboard-grid {
+    grid-template-rows: auto !important;
+    grid-auto-rows: minmax(360px, 1fr);
+    height: auto !important;
+    min-height: calc(100vh - 40px);
+}
+
+.add-tracker-card {
+    background-color: rgba(17, 17, 20, 0.25);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 2px dashed rgba(255, 255, 255, 0.15);
+    border-radius: var(--card-radius);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    cursor: pointer;
+    color: var(--text-secondary);
+    transition: all 0.2s ease;
+    min-height: 280px;
+}
+
+.add-tracker-card:hover {
+    border-color: rgba(255, 255, 255, 0.4);
+    color: var(--text-primary);
+    background-color: rgba(255, 255, 255, 0.04);
+    transform: translateY(-2px);
+}
+
+.add-tracker-plus {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    font-weight: 300;
+}
+
+.custom-card-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 14px;
+    width: 100%;
+}
+
+.custom-card-btn {
+    flex: 1;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text-primary);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.custom-card-btn:hover {
+    background: rgba(255, 255, 255, 0.14);
+}
+
+.custom-card-delete {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    background: rgba(244, 63, 94, 0.15);
+    color: #f43f5e;
+    border: 1px solid rgba(244, 63, 94, 0.3);
+    border-radius: 8px;
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+}
+
+.custom-card-delete:hover {
+    background: rgba(244, 63, 94, 0.3);
+}
+
+/* Модальное окно конструктора */
+.builder-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(8px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    padding: 16px;
+}
+
+.builder-modal {
+    background: #141418;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 20px;
+    padding: 24px;
+    width: 100%;
+    max-width: 420px;
+    color: var(--text-primary);
+}
+
+.builder-field {
+    margin-bottom: 14px;
+}
+
+.builder-field label {
+    display: block;
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+}
+
+.builder-field input,
+.builder-field select {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.05);
+    color: #fff;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.color-presets {
+    display: flex;
+    gap: 10px;
+}
+
+.color-dot-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    cursor: pointer;
+}
+
+.color-dot-btn.selected {
+    border-color: #fff;
+    transform: scale(1.1);
+}
+
+   /* === МОБИЛЬНАЯ АДАПТАЦИЯ (НИЖНЯЯ ПАНЕЛЬ И СЕТКА КАРТОЧЕК) === */
+@media (max-width: 768px) {
+        html,
+    body {
+        height: auto !important;
+        min-height: 100vh;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+    }
+
+    .container {
+        height: auto !important;
+        min-height: 100vh;
+        padding-right: 0 !important;
+        padding-bottom: 84px; /* Отступ снизу под нижнюю панель */
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr; /* Одна колонка вместо двух */
+        grid-template-rows: auto;   /* Карточки сами подстраиваются по высоте */
+        height: auto;               /* Свободная прокрутка вниз */
+        gap: 16px;
+    }
+
+    .dashboard-card {
+        padding: 18px;
+        min-height: 280px;
+    }
+
+    .sidebar {
+        width: 100%;
+        height: 60px;
+        top: auto;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        padding: 0 16px;
+        border-left: none;
+        border-top: 1px solid var(--border);
+        background-color: rgba(17, 17, 20, 0.85);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        overflow: visible;
+        z-index: 1000;
+    }
+
+    .sidebar-header,
+    .nav-label {
+        display: none;
+    }
+
+    .nav-list {
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        flex: 1;
+        margin: 0;
+        padding: 0;
+        gap: 8px;
+    }
+
+    .nav-item {
+        margin: 0;
+    }
+
+    .nav-button {
+        width: 48px;
+        height: 44px;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 12px;
+    }
+
+    .background-selector-btn {
+        position: static;
+        width: 40px;
+        height: 40px;
+        margin-left: 8px;
+        flex-shrink: 0;
+    }
+
+      body {
+        margin: 0;
+        padding: 0;
+    }
+
+    .main-content {
+        width: 100%;
+        padding: 10px 6px 100px 6px !important;
+        box-sizing: border-box;
+        overflow-y: visible;
+    }
+} /* <-- Эта последняя скобка закрывает @media (max-width: 768px) */
+
+
+.main-content {
+    overflow-y: auto !important;
+    height: 100vh;
+    padding-bottom: 40px;
+}
+
+</style>
+
+
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"</script></script>
 
 </head>
@@ -1008,67 +1270,36 @@
 </div>
 
         
-        <!-- БОКОВОЕ МЕНЮ -->
-        <div class="sidebar">
-            <div class="sidebar-header">
-                <h2 class="sidebar-title">Личный дашборд</h2>
-                <p class="sidebar-subtitle">Трекер жизни v1.0</p>
-            </div>
-            <ul class="nav-list">
-<li class="nav-item">
-    <button class="nav-button active" id="nav-dashboard-btn" data-modal="dashboard" onclick="switchPage('dashboard')">
-        <i data-lucide="layout-dashboard"></i>
-        Главная (Дашборд)
-    </button>
-</li>
-<li class="nav-item">
-    <button class="nav-button" id="nav-wishlist-btn" onclick="switchPage('wishlist')">
-        <i data-lucide="gift"></i>
-        Список желаний
-    </button>
-</li>
-                <li class="nav-item">
-                    <button class="nav-button" data-modal="finance">
-                        <i data-lucide="wallet"></i>
-                        Финансы
-                    </button>
-                </li>
-                <li class="nav-item">
-                    <button class="nav-button" data-modal="habits">
-                        <i data-lucide="smoking"></i>
-                        Трекер вредных привычек
-                    </button>
-                </li>
-                <li class="nav-item">
-                    <button class="nav-button" data-modal="relationships">
-                        <i data-lucide="heart"></i>
-                        Трекер отношений
-                    </button>
-                </li>
-                <li class="nav-item">
-                    <button class="nav-button" data-modal="dota">
-                        <i data-lucide="swords"></i>
-                        Трекер «Dota 2»
-                    </button>
-                </li>
-                <li class="nav-item">
-                    <button class="nav-button" data-modal="files">
-                        <i data-lucide="save"></i>
-                        Файл сохранения / Бэкап
-                    </button>
-                </li>
-                
-            </ul>
-            
-            <!-- Скрытый input для выбора файлов фона -->
-            <input type="file" id="bg-file-input" accept=".webm,.mp4,.gif" style="display: none;">
-            
-            <!-- Кнопка выбора фона в правом нижнем углу -->
-            <button class="background-selector-btn" id="background-selector-btn" title="Выбор фона">
-                <i data-lucide="pencil"></i>
-            </button>
-        </div>
+<!-- БОКОВОЕ МЕНЮ -->
+<div class="sidebar">
+    <div class="sidebar-header">
+        <h2 class="sidebar-title">Личный дашборд</h2>
+        <p class="sidebar-subtitle">Трекер жизни v1.0</p>
     </div>
+    <ul class="nav-list">
+        <li class="nav-item">
+            <button class="nav-button active" id="nav-dashboard-btn" data-modal="dashboard" onclick="switchPage('dashboard')">
+                <i data-lucide="layout-dashboard"></i>
+                <span class="nav-label">Главная (Дашборд)</span>
+            </button>
+        </li>
+        <li class="nav-item">
+            <button class="nav-button" id="nav-wishlist-btn" onclick="switchPage('wishlist')">
+                <i data-lucide="gift"></i>
+                <span class="nav-label">Список желаний</span>
+            </button>
+        </li>
+    </ul>
+
+    <!-- Скрытый input для выбора файлов фона -->
+    <input type="file" id="bg-file-input" accept=".webm,.mp4,.gif" style="display: none;">
+
+    <!-- Кнопка выбора фона -->
+    <button class="background-selector-btn" id="background-selector-btn" title="Выбор фона">
+        <i data-lucide="pencil"></i>
+    </button>
+</div>
+
     
     <!-- МОДАЛЬНОЕ ОКНО ВЫБОРА ФОНА -->
     <div class="modal-overlay" id="background-modal">
@@ -2643,6 +2874,7 @@ setDotaSlice('dota-mmr-loss', mmrLossLen, mmrGainLen);
             restoreBackground();
             
             console.log('Приложение инициализировано');
+
         }
         
         // Запускаем приложение при загрузке страницы
@@ -2716,6 +2948,8 @@ document.addEventListener('submit', async (e) => {
         return;
     }
     initAuthorizedApp(data.user);
+            if (typeof renderCustomTrackers === 'function') renderCustomTrackers();
+
 });
 
 // 3. Выход из аккаунта
@@ -2871,10 +3105,266 @@ window.toggleBookWish = async function(id, state) {
 (async () => {
     const { data: { session } } = await sb.auth.getSession();
     if (session && session.user) {
+        window._loggedUserEmail = session.user.email || '';
         initAuthorizedApp(session.user);
+        applyRoleRestrictions(session.user.email);
     }
 })();
+
+function applyRoleRestrictions(email) {
+    const cleanEmail = (email || '').toLowerCase();
+    window._loggedUserEmail = cleanEmail;
+    const isPartner = (typeof PARTNER_EMAIL !== 'undefined' && cleanEmail === PARTNER_EMAIL.toLowerCase());
+    const bgBtn = document.getElementById('background-selector-btn');
+    if (bgBtn) {
+        if (isPartner) {
+            bgBtn.style.setProperty('display', 'none', 'important');
+        } else {
+            bgBtn.style.removeProperty('display');
+        }
+    }
+    if (typeof renderCustomTrackers === 'function') renderCustomTrackers();
+}
+// === ЛОГИКА КОНСТРУКТОРА КАРТОЧЕК ===
+let selectedBuilderColor = '#5856d6';
+
+function openCardBuilder() {
+    document.getElementById('cb-title').value = '';
+    document.getElementById('cb-subtitle').value = '';
+    document.getElementById('cb-start-date').value = new Date().toISOString().split('T')[0];
+    document.getElementById('card-builder-modal').style.display = 'flex';
+}
+
+function closeCardBuilder() {
+    document.getElementById('card-builder-modal').style.display = 'none';
+}
+
+function toggleBuilderTypeFields() {
+    const type = document.getElementById('cb-type').value;
+    document.getElementById('cb-goal-fields').style.display = (type === 'days') ? 'none' : 'block';
+    document.getElementById('cb-days-fields').style.display = (type === 'days') ? 'block' : 'none';
+}
+
+function selectBuilderColor(btn) {
+    document.querySelectorAll('.color-dot-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    selectedBuilderColor = btn.dataset.color;
+}
+
+function createCustomTracker() {
+    const title = document.getElementById('cb-title').value.trim();
+    if (!title) return alert('Введи название карточки!');
+
+    const subtitle = document.getElementById('cb-subtitle').value.trim() || 'Пользовательский трекер';
+    const type = document.getElementById('cb-type').value;
+
+    if (!Array.isArray(appData.customTrackers)) {
+        appData.customTrackers = [];
+    }
+
+    const newTracker = {
+        id: 'ct_' + Date.now(),
+        title,
+        subtitle,
+        type,
+        color: selectedBuilderColor,
+        current: Number(document.getElementById('cb-current').value) || 0,
+        target: Number(document.getElementById('cb-target').value) || 100,
+        unit: document.getElementById('cb-unit').value.trim() || 'шт.',
+        startDate: document.getElementById('cb-start-date').value || new Date().toISOString().split('T')[0],
+        daysTarget: Number(document.getElementById('cb-days-target').value) || 30
+    };
+
+    appData.customTrackers.push(newTracker);
+    closeCardBuilder();
+    saveData(); // Сохраняет в localStorage, Supabase и обновляет экран
+}
+
+function updateCustomTrackerValue(id, delta, isCustomPrompt = false) {
+    const tracker = (appData.customTrackers || []).find(t => t.id === id);
+    if (!tracker) return;
+
+    if (tracker.type === 'days') {
+        if (confirm('Сбросить счётчик дней на сегодняшнюю дату?')) {
+            tracker.startDate = new Date().toISOString().split('T')[0];
+        }
+    } else if (isCustomPrompt) {
+        const val = prompt(`Введи новое значение (${tracker.unit}):`, tracker.current);
+        if (val !== null && !isNaN(Number(val))) {
+            tracker.current = Number(val);
+        }
+    } else {
+        tracker.current = Math.max(0, (Number(tracker.current) || 0) + delta);
+    }
+    saveData();
+}
+
+function deleteCustomTracker(id) {
+    if (!confirm('Удалить эту карточку навсегда?')) return;
+    appData.customTrackers = (appData.customTrackers || []).filter(t => t.id !== id);
+    saveData();
+}
+
+function renderCustomTrackers() {
+    const grid = document.querySelector('.dashboard-grid');
+    if (!grid) return;
+
+    // Удаляем старые кастомные элементы перед перерисовкой
+    grid.querySelectorAll('.custom-tracker-item, .add-tracker-card').forEach(el => el.remove());
+
+    const trackers = Array.isArray(appData?.customTrackers) ? appData.customTrackers : [];
+    const circumference = 534; // 2 * PI * 85
+
+    trackers.forEach(t => {
+        let percent = 0;
+        let mainValueText = '';
+        let subText = '';
+
+        if (t.type === 'days') {
+            const start = new Date(t.startDate);
+            const diffDays = Math.max(0, Math.floor((Date.now() - start.getTime()) / (1000 * 60 * 60 * 24)));
+            const target = Math.max(1, Number(t.daysTarget) || 30);
+            percent = Math.min(100, Math.round((diffDays / target) * 100));
+            mainValueText = `${diffDays} дн.`;
+            subText = `цель: ${target} дн.`;
+        } else {
+            const cur = Number(t.current) || 0;
+            const target = Math.max(1, Number(t.target) || 100);
+            percent = Math.min(100, Math.round((cur / target) * 100));
+            mainValueText = `${cur} ${t.unit}`;
+            subText = t.type === 'goal' ? `из ${target} ${t.unit} (${percent}%)` : 'счётчик';
+        }
+
+        const dash = ((percent / 100) * circumference).toFixed(1);
+
+        const card = document.createElement('div');
+        card.className = 'dashboard-card custom-tracker-item';
+        card.style.position = 'relative';
+        card.innerHTML = `
+            <button type="button" class="custom-card-delete" title="Удалить" onclick="event.stopPropagation(); deleteCustomTracker('${t.id}')">×</button>
+            <div class="card-header">
+                <h2 class="card-title">${t.title}</h2>
+                <p class="card-subtitle">${t.subtitle}</p>
+            </div>
+            <div class="donut-container">
+                <svg class="donut-svg" viewBox="0 0 200 200">
+                    <circle cx="100" cy="100" r="85" fill="none" stroke="rgba(255, 255, 255, 0.05)" stroke-width="18"/>
+                    <circle cx="100" cy="100" r="85" fill="none" stroke="${t.color}" stroke-width="18" stroke-linecap="round"
+                            stroke-dasharray="${dash} ${circumference}" transform="rotate(-90 100 100)"/>
+                </svg>
+                <div class="donut-text">
+                    <div class="donut-label">${t.type === 'days' ? 'Прошло времени' : 'Текущий прогресс'}</div>
+                    <div class="donut-value">${mainValueText}</div>
+                    <div class="donut-sublabel">${subText}</div>
+                </div>
+                <div class="custom-card-actions" onclick="event.stopPropagation()">
+                    ${t.type === 'days' 
+                        ? `<button type="button" class="custom-card-btn" onclick="updateCustomTrackerValue('${t.id}', 0)">Сбросить отсчёт</button>`
+                        : `<button type="button" class="custom-card-btn" onclick="updateCustomTrackerValue('${t.id}', -1)">-1</button>
+                           <button type="button" class="custom-card-btn" onclick="updateCustomTrackerValue('${t.id}', 1)">+1</button>
+                           <button type="button" class="custom-card-btn" onclick="updateCustomTrackerValue('${t.id}', 0, true)">Ввести</button>`
+                    }
+                </div>
+            </div>
+        `;
+        grid.appendChild(card);
+    });
+
+    // Кнопка "+ Добавить карточку" (показываем всем, кроме её аккаунта PARTNER_EMAIL)
+    const currentEmail = (window._loggedUserEmail || '').toLowerCase();
+    const isPartner = (typeof PARTNER_EMAIL !== 'undefined' && currentEmail === PARTNER_EMAIL.toLowerCase());
+    if (!isPartner) {
+        const addBtn = document.createElement('div');
+        addBtn.className = 'add-tracker-card';
+        addBtn.onclick = openCardBuilder;
+        addBtn.innerHTML = `
+            <div class="add-tracker-plus">+</div>
+            <div style="font-size: 16px; font-weight: 600;">Добавить карточку</div>
+            <div style="font-size: 13px; opacity: 0.7;">Создать новый бублик</div>
+        `;
+        grid.appendChild(addBtn);
+    }
+    }
+
+
+// Автоматически подключаем отрисовку кастомных карточек к твоей функции updateDashboard
+if (typeof updateDashboard === 'function') {
+    const _origUpdateDashboard = updateDashboard;
+    updateDashboard = function() {
+        _origUpdateDashboard.apply(this, arguments);
+        renderCustomTrackers();
+    };
+    renderCustomTrackers();
+}
+
 </script>
+<!-- МОДАЛЬНОЕ ОКНО КОНСТРУКТОРА КАРТОЧЕК -->
+<div class="builder-modal-overlay" id="card-builder-modal" onclick="if(event.target===this) closeCardBuilder()">
+    <div class="builder-modal">
+        <h3 style="margin: 0 0 16px 0; font-size: 18px;">Новый трекер (бублик)</h3>
+        
+        <div class="builder-field">
+            <label>Название карточки</label>
+            <input type="text" id="cb-title" placeholder="Например: Копилка на ПК или Чтение">
+        </div>
+
+        <div class="builder-field">
+            <label>Подзаголовок</label>
+            <input type="text" id="cb-subtitle" placeholder="Например: Цель: 50 000 ₽">
+        </div>
+
+        <div class="builder-field">
+            <label>Тип трекера</label>
+            <select id="cb-type" onchange="toggleBuilderTypeFields()">
+                <option value="goal">Прогресс к цели (Текущее / Цель)</option>
+                <option value="days">Счётчик дней с даты (как без привычек)</option>
+                <option value="counter">Простой счётчик (+ / -)</option>
+            </select>
+        </div>
+
+        <div id="cb-goal-fields">
+            <div class="builder-field">
+                <label>Начальное значение</label>
+                <input type="number" id="cb-current" value="0">
+            </div>
+            <div class="builder-field">
+                <label>Целевое значение (100% кольца)</label>
+                <input type="number" id="cb-target" value="100">
+            </div>
+            <div class="builder-field">
+                <label>Единица измерения (₽, км, стр., шт.)</label>
+                <input type="text" id="cb-unit" value="шт.">
+            </div>
+        </div>
+
+        <div id="cb-days-fields" style="display: none;">
+            <div class="builder-field">
+                <label>Дата начала отсчёта</label>
+                <input type="date" id="cb-start-date">
+            </div>
+            <div class="builder-field">
+                <label>Цель в днях (для полного круга)</label>
+                <input type="number" id="cb-days-target" value="30">
+            </div>
+        </div>
+
+        <div class="builder-field">
+            <label>Цвет кольца</label>
+            <div class="color-presets" id="cb-colors">
+                <button type="button" class="color-dot-btn selected" style="background: #5856d6;" data-color="#5856d6" onclick="selectBuilderColor(this)"></button>
+                <button type="button" class="color-dot-btn" style="background: #10b981;" data-color="#10b981" onclick="selectBuilderColor(this)"></button>
+                <button type="button" class="color-dot-btn" style="background: #f43f5e;" data-color="#f43f5e" onclick="selectBuilderColor(this)"></button>
+                <button type="button" class="color-dot-btn" style="background: #facc15;" data-color="#facc15" onclick="selectBuilderColor(this)"></button>
+                <button type="button" class="color-dot-btn" style="background: #38bdf8;" data-color="#38bdf8" onclick="selectBuilderColor(this)"></button>
+            </div>
+        </div>
+
+        <div style="display: flex; gap: 10px; margin-top: 20px;">
+            <button type="button" class="custom-card-btn" onclick="closeCardBuilder()">Отмена</button>
+            <button type="button" class="custom-card-btn" style="background: #5856d6; border-color: #5856d6;" onclick="createCustomTracker()">Создать</button>
+        </div>
+    </div>
+</div>
 
 </body>
 </html>
