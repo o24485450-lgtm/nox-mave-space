@@ -1204,6 +1204,8 @@
         <div style="font-size: 18px; color: #9ca3af; margin-bottom: 6px; letter-spacing: 0.5px;">Вместе уже</div>
         <div id="relationship-days" style="font-size: 56px; font-weight: 800; line-height: 1.1; color: #ffffff; letter-spacing: -1px;">0 дн.</div>
         <div id="relationship-no-fight" style="font-size: 17px; color: #9ca3af; margin-top: 10px;">без ссор: 0 дн.</div>
+<div id="relationship-fights-total" style="font-size: 14px; color: #6b7280; margin-top: 4px;">всего ссор: 0</div>
+
     </div>
 
     <!-- Две крупные плашки на всю ширину карточки -->
@@ -1532,13 +1534,14 @@
                     <h3>Дни вместе: <span id="relationship-days-count">0</span></h3>
                 </div>
                 
-                <div class="form-group">
-                    <label class="form-label">Блок ссор</label>
-                    <div class="habit-label" id="last-fight-date">Дата последней ссоры: -</div>
-                    <div class="habit-label" id="days-without-fight">Дней без ссор: 0</div>
-                    <input type="date" class="form-input mt-4" id="fight-date" value="">
-                    <button class="btn btn-danger mt-4" id="add-fight">Отметить дату ссоры</button>
-                </div>
+<div class="form-group">
+    <label class="form-label">Блок ссор</label>
+    <div class="habit-label" id="last-fight-date">Дата последней ссоры: -</div>
+    <div class="habit-label" id="days-without-fight">Дней без ссор: 0</div>
+    <div class="habit-label" id="fights-count">Отмечено ссор: 0</div>
+    <input type="date" class="form-input mt-4" id="fight-date" value="">
+    <button class="btn btn-danger mt-4" id="add-fight">Отметить дату ссоры</button>
+</div>
                 
                 <div class="form-group">
                     <label class="form-label">Настроение за сегодня</label>
@@ -1970,6 +1973,10 @@ setHabitSlice('habit-energy', enLen, smLen + alLen);
             // Обновляем UI
             document.getElementById('relationship-days').textContent = `${daysTogether} дн.`;
             document.getElementById('relationship-no-fight').textContent = `без ссор: ${daysWithoutFight} дн.`;
+            document.getElementById('relationship-days').textContent = `${daysTogether} дн.`;
+            document.getElementById('relationship-no-fight').textContent = `без ссор: ${daysWithoutFight} дн.`;
+            document.getElementById('relationship-fights-total').textContent = `всего ссор: ${(appData.relationships.fights || []).length}`;
+
             
 // 1. Дата последней ссоры (если ссор не было — пишем "Без ссор")
 const hasFights = appData.relationships.fights && appData.relationships.fights.length > 0;
@@ -2168,16 +2175,18 @@ setDotaSlice('dota-mmr-loss', mmrLossLen, mmrGainLen);
                 ? appData.relationships.fights[appData.relationships.fights.length - 1]
                 : null;
             
-            if (lastFight) {
-                const daysWithoutFight = getDaysBetween(lastFight.date);
-                document.getElementById('last-fight-date').textContent = 
-                    `Дата последней ссоры: ${formatDate(lastFight.date)}`;
-                document.getElementById('days-without-fight').textContent = 
-                    `Дней без ссор: ${daysWithoutFight}`;
-            } else {
-                document.getElementById('last-fight-date').textContent = 'Дата последней ссоры: -';
-                document.getElementById('days-without-fight').textContent = 'Дней без ссор: 0';
-            }
+        if (lastFight) {
+            const daysWithoutFight = getDaysBetween(lastFight.date);
+            document.getElementById('last-fight-date').textContent = 
+                `Дата последней ссоры: ${formatDate(lastFight.date)}`;
+            document.getElementById('days-without-fight').textContent = 
+                `Дней без ссор: ${daysWithoutFight}`;
+        } else {
+            document.getElementById('last-fight-date').textContent = 'Дата последней ссоры: -';
+            document.getElementById('days-without-fight').textContent = 'Дней без ссор: 0';
+        }
+
+document.getElementById('fights-count').textContent = `Отмечено ссор: ${(appData.relationships.fights || []).length}`;
             
             // Текущее настроение
             const today = new Date().toISOString().split('T')[0];
