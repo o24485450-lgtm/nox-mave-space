@@ -1829,9 +1829,10 @@ const offset = (CIRCUMFERENCE * 0.25) - startLength;
             );
             
             // Суммы
+            const startingBalance = Number(appData.finances.startingBalance) || 0;
             const totalIncome = monthIncomes.reduce((sum, op) => sum + op.amount, 0);
             const totalExpense = monthExpenses.reduce((sum, op) => sum + op.amount, 0);
-            const balance = totalIncome - totalExpense;
+            const balance = startingBalance + totalIncome - totalExpense;
             
             // Проценты
             const total = totalIncome + totalExpense;
@@ -1845,7 +1846,7 @@ const offset = (CIRCUMFERENCE * 0.25) - startLength;
             document.getElementById('finance-operations').textContent = 
                 `операций: ${monthIncomes.length + monthExpenses.length}`;
             
-            const chartBalanceAmount = Math.max(0, totalIncome - totalExpense);
+const chartBalanceAmount = Math.max(0, balance);
 const chartTotalSum = totalIncome + totalExpense + chartBalanceAmount;
 
 const chartIncomePct = chartTotalSum > 0 ? Math.round((totalIncome / chartTotalSum) * 100) : 0;
@@ -1854,7 +1855,7 @@ const chartBalancePct = chartTotalSum > 0 ? Math.max(0, 100 - chartIncomePct - c
 
 document.getElementById('finance-income-value').textContent = formatCurrency(totalIncome);
 document.getElementById('finance-expense-value').textContent = formatCurrency(totalExpense);
-document.getElementById('finance-balance-value').textContent = formatCurrency(totalIncome - totalExpense);
+document.getElementById('finance-balance-value').textContent = formatCurrency(balance);
 
 document.getElementById('finance-income-percent').textContent = `${chartIncomePct}%`;
 document.getElementById('finance-expense-percent').textContent = `${chartExpensePct}%`;
@@ -1862,7 +1863,7 @@ document.getElementById('finance-balance-percent').textContent = `${chartBalance
 
 const incNum = Number(totalIncome) || 0;
 const expNum = Number(totalExpense) || 0;
-const balNum = Math.max(0, incNum - expNum);
+const balNum = Math.max(0, Number(balance) || 0);
 const sumAll = incNum + expNum + balNum;
 
 const C = 2 * Math.PI * 113;
@@ -2929,6 +2930,7 @@ document.getElementById('fights-count').textContent = `Отмечено ссор
         
         function init() {
             loadData();
+            checkMonthRollover();
             setupEventListeners();
             
             // Инициализируем иконки
@@ -2943,7 +2945,36 @@ document.getElementById('fights-count').textContent = `Отмечено ссор
             console.log('Приложение инициализировано');
 
         }
-        
+function checkMonthRollover() {
+    if (!appData.finances) appData.finances = { incomes: [], expenses: [] };
+
+    const currentMonth = getCurrentMonth();
+
+    if (typeof appData.finances.startingBalance === 'undefined') {
+        appData.finances.startingBalance = 0;
+    }
+
+    if (!appData.finances.lastTrackedMonth) {
+        appData.finances.lastTrackedMonth = currentMonth;
+        saveData();
+        return;
+    }
+
+    if (appData.finances.lastTrackedMonth !== currentMonth) {
+        const totalIncome = (appData.finances.incomes || []).reduce((sum, op) => sum + Number(op.amount), 0);
+        const totalExpense = (appData.finances.expenses || []).reduce((sum, op) => sum + Number(op.amount), 0);
+
+        // Переносим остаток в стартовый баланс нового месяца
+        appData.finances.startingBalance = appData.finances.startingBalance + totalIncome - totalExpense;
+
+        // Очищаем списки доходов и расходов
+        appData.finances.incomes = [];
+        appData.finances.expenses = [];
+
+        appData.finances.lastTrackedMonth = currentMonth;
+        saveData();
+    }
+}
         // Запускаем приложение при загрузке страницы
         document.addEventListener('DOMContentLoaded', init);
         
@@ -3364,7 +3395,11 @@ if (typeof updateDashboard === 'function') {
     renderCustomTrackers();
 }
 
+
+
 </script>
+
+
 <!-- МОДАЛЬНОЕ ОКНО КОНСТРУКТОРА КАРТОЧЕК -->
 <div class="builder-modal-overlay" id="card-builder-modal" onclick="if(event.target===this) closeCardBuilder()">
     <div class="builder-modal">
